@@ -50,20 +50,24 @@ class GeoFabrik(object):
     def dump(self):
         for entry in self.regions:
             [[k, v]] = entry.items()
-            print(f"Region: {k}")
-            if isinstance(v, list):
-                for i in v:
-                    print(f"\t{i}")
-            print("")
+            if k != "rootdir":
+                print(f"Region: {k}")
+                if isinstance(v, list):
+                    for i in v:
+                        print(f"\t{i}")
+                print("")
 
-    def getRegion(self, region: str):
+    def getRegion(self, region: str) -> str:
         for entry in self.regions:
             [[k, v]] = entry.items()
-            if isinstance(v, list):
-                for i in v:
-                    if i.lower() == region.lower():
-                        return k
-        return None
+            if k != "rootdir":
+                if isinstance(v, list):
+                    for i in v:
+                        if i.lower() == region.lower():
+                            new = region.lower().replace(' ', '-')
+                            country = k.lower().replace(' ', '-')
+                            return f"{country}/{self.regions[-1:][0]["rootdir"][0][k]}/{new}"
+        return str()
 
 
 def download_file(url, dest):

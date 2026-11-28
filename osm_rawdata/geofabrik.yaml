@@ -180,3 +180,11 @@
     - WestVirginia
     - Wisconsin
     - Wyoming
+
+- rootdir:
+    - North America: us
+    - Central America: central-america
+    - South America: south-america
+    - Africa: africa
+    - Asia: asia
+
